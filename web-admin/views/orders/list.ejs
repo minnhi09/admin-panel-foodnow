@@ -1,0 +1,75 @@
+<!-- views/orders/list.ejs — Danh sách đơn hàng -->
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<!-- Filter theo trạng thái -->
+<div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+  <span>Lọc trạng thái:</span>
+  <a href="/orders" class="btn btn-sm <%= !filterStatus ? 'btn-dark' : 'btn-outline-dark' %>">Tất cả</a>
+  <% allStatuses.forEach(s => { %>
+    <a href="/orders?status=<%= encodeURIComponent(s) %>"
+       class="btn btn-sm <%= filterStatus === s ? 'btn-primary' : 'btn-outline-secondary' %>">
+      <%= s %>
+    </a>
+  <% }) %>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Mã đơn</th>
+        <th>Quán ăn</th>
+        <th>Địa chỉ giao</th>
+        <th>Tổng tiền</th>
+        <th>Ngày đặt</th>
+        <th>Trạng thái</th>
+        <th>Cập nhật</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (orders.length === 0) { %>
+        <tr><td colspan="7" class="text-center text-muted">Không có đơn hàng nào</td></tr>
+      <% } %>
+      <% orders.forEach(order => { %>
+        <%
+          const statusColors = {
+            'Đang xử lý': 'bg-warning text-dark',
+            'Đang giao': 'bg-primary',
+            'Hoàn thành': 'bg-success',
+            'Đã hủy': 'bg-danger',
+          };
+          const badgeClass = statusColors[order.status] || 'bg-secondary';
+        %>
+        <tr>
+          <td><code class="small"><%= order.id.substring(0, 8) %>...</code></td>
+          <td><%= order.storeName %></td>
+          <td><small><%= order.address %></small></td>
+          <td><strong><%= (order.total || 0).toLocaleString('vi-VN') %>đ</strong></td>
+          <td>
+            <small>
+              <%= order.createdAt ? order.createdAt.toLocaleDateString('vi-VN') + ' ' + order.createdAt.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}) : 'N/A' %>
+            </small>
+          </td>
+          <td><span class="badge <%= badgeClass %>"><%= order.status %></span></td>
+          <td>
+            <% if (order.nextStatuses.length > 0) { %>
+              <form action="/orders/<%= order.id %>/status" method="POST" class="d-flex gap-1">
+                <select name="status" class="form-select form-select-sm" style="width:140px">
+                  <% order.nextStatuses.forEach(ns => { %>
+                    <option value="<%= ns %>"><%= ns %></option>
+                  <% }) %>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">✓</button>
+              </form>
+            <% } else { %>
+              <span class="text-muted small">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

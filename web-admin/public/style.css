@@ -1,0 +1,54 @@
+/* public/style.css — Custom styles cho FoodNow Admin */
+
+/* Sidebar */
+.sidebar {
+  background-color: #f8f9fa;
+  min-height: calc(100vh - 56px);
+  border-right: 1px solid #dee2e6;
+}
+
+.sidebar .nav-link {
+  color: #495057;
+  padding: 10px 16px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  font-size: 0.95rem;
+}
+
+.sidebar .nav-link:hover {
+  background-color: #e9ecef;
+  color: #212529;
+}
+
+.sidebar .nav-link.active {
+  background-color: #dc3545;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.sidebar .nav-link i {
+  margin-right: 8px;
+  width: 18px;
+  text-align: center;
+}
+
+/* Navbar */
+.navbar {
+  height: 56px;
+}
+
+/* Cards trên dashboard */
+.card .card-body h2 {
+  font-size: 2rem;
+}
+
+/* Table */
+.table th {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+/* Form */
+.form-label {
+  font-size: 0.9rem;
+}

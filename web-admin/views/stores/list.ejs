@@ -1,0 +1,63 @@
+<!-- views/stores/list.ejs — Danh sách quán ăn -->
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <span>Tổng cộng: <strong><%= stores.length %></strong> quán ăn</span>
+  <a href="/stores/new" class="btn btn-danger">
+    <i class="bi bi-plus-circle"></i> Thêm quán ăn
+  </a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Tên quán</th>
+        <th>Địa chỉ</th>
+        <th>SĐT</th>
+        <th>Rating</th>
+        <th>Giao hàng</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (stores.length === 0) { %>
+        <tr><td colspan="7" class="text-center text-muted">Chưa có quán ăn nào</td></tr>
+      <% } %>
+      <% stores.forEach(store => { %>
+        <tr>
+          <td>
+            <% if (store.imageUrl) { %>
+              <img src="<%= store.imageUrl %>" width="40" height="40" class="rounded me-2" style="object-fit:cover" onerror="this.style.display='none'" />
+            <% } %>
+            <strong><%= store.name %></strong>
+          </td>
+          <td><%= store.address %></td>
+          <td><%= store.phone %></td>
+          <td>⭐ <%= store.rating || 0 %></td>
+          <td><%= store.deliveryTime %> · <%= (store.deliveryFee || 0).toLocaleString('vi-VN') %>đ</td>
+          <td>
+            <span class="badge <%= store.isOpen ? 'bg-success' : 'bg-secondary' %>">
+              <%= store.isOpen ? 'Đang mở' : 'Đóng cửa' %>
+            </span>
+          </td>
+          <td>
+            <a href="/stores/<%= store.id %>/edit" class="btn btn-sm btn-outline-primary">
+              <i class="bi bi-pencil"></i> Sửa
+            </a>
+            <form action="/stores/<%= store.id %>?_method=DELETE" method="POST" class="d-inline"
+              onsubmit="return confirm('Xóa quán ăn này?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i> Xóa
+              </button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

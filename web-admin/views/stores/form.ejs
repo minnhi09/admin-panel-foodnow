@@ -1,0 +1,75 @@
+<!-- views/stores/form.ejs — Form thêm/sửa quán ăn -->
+
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form action="<%= store ? '/stores/' + store.id + '?_method=PUT' : '/stores' %>" method="POST">
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Tên quán *</label>
+            <input type="text" name="name" class="form-control"
+              value="<%= store ? store.name : '' %>" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Mô tả</label>
+            <textarea name="description" class="form-control" rows="3"><%= store ? store.description : '' %></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <label class="form-label fw-semibold">Địa chỉ</label>
+              <input type="text" name="address" class="form-control"
+                value="<%= store ? store.address : '' %>" />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-semibold">Số điện thoại</label>
+              <input type="text" name="phone" class="form-control"
+                value="<%= store ? store.phone : '' %>" />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">URL ảnh</label>
+            <input type="url" name="imageUrl" class="form-control"
+              value="<%= store ? store.imageUrl : '' %>" />
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-semibold">Rating (0–5)</label>
+              <input type="number" name="rating" class="form-control" step="0.1" min="0" max="5"
+                value="<%= store ? store.rating : '0' %>" />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-semibold">Thời gian giao</label>
+              <input type="text" name="deliveryTime" class="form-control" placeholder="VD: 30-45 phút"
+                value="<%= store ? store.deliveryTime : '' %>" />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label fw-semibold">Phí giao hàng (VND)</label>
+              <input type="number" name="deliveryFee" class="form-control" min="0"
+                value="<%= store ? store.deliveryFee : '0' %>" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Trạng thái</label>
+            <select name="isOpen" class="form-select">
+              <option value="true" <%= (!store || store.isOpen) ? 'selected' : '' %>>Đang mở cửa</option>
+              <option value="false" <%= (store && !store.isOpen) ? 'selected' : '' %>>Đóng cửa</option>
+            </select>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+              <i class="bi bi-save"></i> <%= store ? 'Lưu thay đổi' : 'Thêm quán ăn' %>
+            </button>
+            <a href="/stores" class="btn btn-outline-secondary">Hủy</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

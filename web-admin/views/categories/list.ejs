@@ -1,0 +1,42 @@
+<!-- views/categories/list.ejs — Danh sách danh mục -->
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <span>Tổng cộng: <strong><%= categories.length %></strong> danh mục</span>
+  <a href="/categories/new" class="btn btn-success">
+    <i class="bi bi-plus-circle"></i> Thêm danh mục
+  </a>
+</div>
+
+<div class="row g-3">
+  <% if (categories.length === 0) { %>
+    <p class="text-muted">Chưa có danh mục nào.</p>
+  <% } %>
+  <% categories.forEach(cat => { %>
+    <div class="col-md-3 col-sm-4 col-6">
+      <div class="card shadow-sm h-100">
+        <% if (cat.imageUrl) { %>
+          <img src="<%= cat.imageUrl %>" class="card-img-top" style="height:120px;object-fit:cover"
+            onerror="this.style.display='none'" alt="<%= cat.name %>" />
+        <% } %>
+        <div class="card-body d-flex flex-column">
+          <h6 class="card-title"><%= cat.name %></h6>
+          <div class="mt-auto d-flex gap-1">
+            <a href="/categories/<%= cat.id %>/edit" class="btn btn-sm btn-outline-primary flex-fill">
+              <i class="bi bi-pencil"></i> Sửa
+            </a>
+            <form action="/categories/<%= cat.id %>?_method=DELETE" method="POST"
+              onsubmit="return confirm('Xóa danh mục này?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

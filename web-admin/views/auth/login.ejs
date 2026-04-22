@@ -1,0 +1,61 @@
+<!-- views/auth/login.ejs — Trang đăng nhập -->
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="card shadow" style="width: 100%; max-width: 400px;">
+    <div class="card-header bg-danger text-white text-center py-3">
+      <h5 class="mb-0 fw-bold">
+        <i class="bi bi-fire me-2"></i>FoodNow Admin
+      </h5>
+      <small class="text-white-50">Hệ thống quản trị nội bộ</small>
+    </div>
+    <div class="card-body p-4">
+
+      <% if (error) { %>
+        <div class="alert alert-danger d-flex align-items-center gap-2 py-2">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <form action="/login" method="POST" novalidate>
+        <div class="mb-3">
+          <label for="username" class="form-label fw-semibold">Tên đăng nhập</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-control"
+              placeholder="Nhập tên đăng nhập"
+              autocomplete="username"
+              autofocus
+              required
+            />
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label fw-semibold">Mật khẩu</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Nhập mật khẩu"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-danger w-100 fw-semibold">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>

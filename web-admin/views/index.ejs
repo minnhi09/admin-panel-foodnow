@@ -1,0 +1,74 @@
+<!-- views/index.ejs — Dashboard -->
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> <%= error %></div>
+<% } %>
+
+<div class="row g-4">
+  <!-- Card thống kê -->
+  <div class="col-md-4 col-lg-2">
+    <a href="/stores" class="text-decoration-none">
+      <div class="card text-white bg-danger shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-shop fs-2"></i>
+          <h2 class="mt-2 mb-0"><%= stats.stores %></h2>
+          <small>Quán ăn</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <a href="/foods" class="text-decoration-none">
+      <div class="card text-white bg-warning shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-egg-fried fs-2"></i>
+          <h2 class="mt-2 mb-0"><%= stats.foods %></h2>
+          <small>Món ăn</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <a href="/categories" class="text-decoration-none">
+      <div class="card text-white bg-success shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-tags fs-2"></i>
+          <h2 class="mt-2 mb-0"><%= stats.categories %></h2>
+          <small>Danh mục</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <a href="/orders" class="text-decoration-none">
+      <div class="card text-white bg-primary shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-box-seam fs-2"></i>
+          <h2 class="mt-2 mb-0"><%= stats.orders %></h2>
+          <small>Đơn hàng</small>
+        </div>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 col-lg-2">
+    <a href="/users" class="text-decoration-none">
+      <div class="card text-white bg-secondary shadow-sm">
+        <div class="card-body text-center">
+          <i class="bi bi-people fs-2"></i>
+          <h2 class="mt-2 mb-0"><%= stats.users %></h2>
+          <small>Người dùng</small>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="mt-5">
+  <h5>Truy cập nhanh</h5>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/stores/new" class="btn btn-outline-danger"><i class="bi bi-plus"></i> Thêm quán ăn</a>
+    <a href="/foods/new" class="btn btn-outline-warning"><i class="bi bi-plus"></i> Thêm món ăn</a>
+    <a href="/categories/new" class="btn btn-outline-success"><i class="bi bi-plus"></i> Thêm danh mục</a>
+    <a href="/orders" class="btn btn-outline-primary"><i class="bi bi-list-check"></i> Xem đơn hàng</a>
+  </div>
+</div>
